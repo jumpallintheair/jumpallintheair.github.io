@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jumpallintheair</title>
+<meta name="description" content="jumpallintheair: photography and film by Frank, Hamburg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a photographer's own screening room, the work speaks
+   IDEA the end card of his reel: black frame, small lowercase mono lettering
+   PICTURE the film itself, full width, then the stills from it as a contact sheet
+   COLOUR black ground, white ink, grey for quiet text, the photos bring all colour
+   TYPE DM Mono for the name and labels (from the reel's end card), Inter Tight for text
+   LAYOUT bar, film edge to edge, sheet of stills 3 across (2 at 720, 1 on phone), closing card */
+:root{color-scheme:dark;--bg:#000;--ink:#f4f4f2;--mute:#8d8d89;--line:#1f1f1e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"DM Mono",ui-monospace,Menlo,monospace}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:16px max(4vw,16px);background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
+.mark{font:500 17px/1 "DM Mono",monospace;text-decoration:none;letter-spacing:.01em}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;font:400 14px/1 "DM Mono",monospace}
+nav a{text-decoration:none;color:var(--mute);padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.film{position:relative;background:#000}
+.film video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 60px);object-fit:contain;background:#000}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+.ctl p{margin:0;font:400 14px/1.4 "DM Mono",monospace;color:var(--mute)}
+.ctl p b{color:var(--ink);font-weight:500}
+button{font:400 14px/1 "DM Mono",monospace;color:var(--ink);background:transparent;border:1px solid #3a3a38;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,a:focus-visible,.sheet button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(40px,6vw,88px) max(4vw,16px)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
+h2{margin:0;font:500 clamp(32px,4.4vw,48px)/1.05 "DM Mono",monospace;letter-spacing:-.02em}
+.head p{margin:0;color:var(--mute);max-width:52ch}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.sheet button{display:block;width:100%;padding:0;border:0;border-radius:0;min-height:0;background:#111;overflow:hidden}
+.sheet img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease,opacity .3s}
+.sheet button:hover img{transform:scale(1.035)}
+.box{position:fixed;inset:0;z-index:20;display:none;grid-template-rows:auto minmax(0,1fr) auto;background:rgba(0,0,0,.96)}
+.box.on{display:grid}
+.box .top,.box .bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px max(3vw,16px)}
+.box .top span{font:400 14px/1 "DM Mono",monospace;color:var(--mute)}
+.box figure{margin:0;display:grid;place-items:center;padding:0 max(3vw,16px)}
+.box img{max-width:100%;max-height:100%;object-fit:contain}
+.box .bot div{display:flex;gap:8px}
+.end{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;border-top:1px solid var(--line)}
+.end blockquote{margin:0;font:400 clamp(24px,3.2vw,40px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.015em;max-width:22ch;text-wrap:balance}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:2px;font:400 16px/1 "DM Mono",monospace}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.links a span{color:var(--mute)}
+.links a:hover span{color:var(--ink)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:22px max(4vw,16px) 32px;font:400 13px/1.4 "DM Mono",monospace;color:var(--mute)}
+@media(max-width:900px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}.end{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sheet{gap:4px}nav{gap:4px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet img{transition:none}.sheet button:hover img{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="#top" id="top">jumpallintheair</a>
+  <nav aria-label="Sections"><a href="#film">film</a><a href="#photography">photography</a><a href="#contact">contact</a></nav>
+</header>
+
+<main>
+<section class="film" id="film" aria-label="Film">
+  <video id="v" src="jumpallintheair-photography-v1.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+</section>
+<div class="ctl">
+  <p><b>photography v1</b> &nbsp;film, 1:04</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button id="snd" type="button" aria-pressed="false">sound on</button>
+    <button id="pp" type="button" aria-pressed="true">pause</button>
+  </div>
+</div>
+
+<section class="band" id="photography">
+  <div class="head">
+    <h2>photography</h2>
+    <p>Thirty stills from the film. Tap one to see it large, or jump to its moment in the film.</p>
+  </div>
+  <ul class="sheet" id="sheet"></ul>
+</section>
+
+<section class="band end" id="contact">
+  <blockquote>thank you for your time. this is what I see, and this is what moves me.</blockquote>
+  <ul class="links">
+    <li><a href="https://www.instagram.com/jumpallintheair/">instagram <span>@jumpallintheair</span></a></li>
+    <li><a href="https://vimeo.com/jumpallintheair">vimeo <span>films</span></a></li>
+    <li><a href="https://www.flickr.com/photos/10149458@N05/">flickr <span>archive</span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer><span>jumpallintheair.com</span><span>photography and film, hamburg</span></footer>
+
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="top"><span id="cnt"></span><button id="x" type="button">close</button></div>
+  <figure><img id="big" alt=""></figure>
+  <div class="bot"><button id="seek" type="button">see it in the film</button><div><button id="prev" type="button">previous</button><button id="next" type="button">next</button></div></div>
+</div>
+
+<script>
+{
+const P=[["jaita-01",6.06],["jaita-02",2.92],["jaita-03",49.18],["jaita-04",7.7],["jaita-05",9.48],["jaita-06",10.5],["jaita-07",10.94],["jaita-08",17.96],["jaita-09",19.6],["jaita-10",42.14],["jaita-11",21.94],["jaita-12",23.16],["jaita-13",23.72],["jaita-14",35.16],["jaita-15",40.22],["jaita-16",16.28],["jaita-17",35.36],["jaita-18",38.96],["jaita-19",39.32],["jaita-20",43.42],["jaita-21",44.36],["jaita-22",37.66],["jaita-23",38.66],["jaita-24",46.7],["jaita-25",36.68],["jaita-26",19.48],["jaita-27",31.72],["jaita-28",8.3],["jaita-29",27.28],["jaita-30",34.68]];
+const $=id=>document.getElementById(id);
+const v=$("v"),sheet=$("sheet"),box=$("box"),big=$("big");
+sheet.innerHTML=P.map((p,i)=>`<li><button type="button" data-i="${i}" aria-label="Open photo ${i+1} of ${P.length}"><img src="t/${p[0]}.jpg" alt="" loading="lazy" width="640" height="360"></button></li>`).join("");
+let cur=0,last=null;
+const show=i=>{cur=(i+P.length)%P.length;big.src="p/"+P[cur][0]+".jpg";$("cnt").textContent=(cur+1)+" / "+P.length};
+const open=i=>{last=document.activeElement;show(i);box.classList.add("on");document.body.style.overflow="hidden";$("x").focus()};
+const close=()=>{box.classList.remove("on");document.body.style.overflow="";if(last)last.focus()};
+sheet.addEventListener("click",e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i)});
+$("x").onclick=close;$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
+box.addEventListener("click",e=>{if(e.target===box||e.target.tagName==="FIGURE")close()});
+document.addEventListener("keydown",e=>{if(!box.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+let sx=null;box.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+box.addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));sx=null});
+$("seek").onclick=()=>{close();v.currentTime=Math.max(0,P[cur][1]-0.3);v.play().catch(()=>{});document.getElementById("film").scrollIntoView()};
+const pp=$("pp"),snd=$("snd");
+const sync=()=>{pp.textContent=v.paused?"play":"pause";pp.setAttribute("aria-pressed",String(!v.paused));snd.textContent=v.muted?"sound on":"sound off";snd.setAttribute("aria-pressed",String(!v.muted))};
+pp.onclick=()=>{if(v.paused)v.play().catch(()=>{});else v.pause()};
+snd.onclick=()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});sync()};
+v.addEventListener("play",sync);v.addEventListener("pause",sync);v.addEventListener("volumechange",sync);
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}
+sync();
+}
+</script>
+</body>
+</html>
