@@ -56,15 +56,25 @@ h2{margin:0;font:500 clamp(32px,4.4vw,48px)/1.05 "DM Mono",monospace;letter-spac
 .links a span{color:var(--mute)}
 .links a:hover span{color:var(--ink)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:22px max(4vw,16px) 32px;font:400 13px/1.4 "DM Mono",monospace;color:var(--mute)}
-@media(max-width:900px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}.end{grid-template-columns:minmax(0,1fr)}}
+.cover{display:block;width:100%;aspect-ratio:3/2;max-height:82svh;object-fit:cover;margin-bottom:6px}
+.series{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:6px;list-style:none;margin:0;padding:0}
+.series li{aspect-ratio:3/2}
+.series li.big{grid-column:span 2;grid-row:span 2}
+.series li.tall{grid-row:span 2;aspect-ratio:auto}
+.series button{display:block;width:100%;height:100%;padding:0;border:0;border-radius:0;min-height:0;background:#111;overflow:hidden}
+.series img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.series button:hover img{transform:scale(1.035)}
+.series button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:900px){.sheet,.series{grid-template-columns:repeat(2,minmax(0,1fr))}.end{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.series{grid-template-columns:minmax(0,1fr)}.series li.big{grid-column:auto;grid-row:auto}.series li.tall{grid-row:auto;aspect-ratio:800/962}}
 @media(max-width:600px){.sheet{gap:4px}nav{gap:4px 16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet img{transition:none}.sheet button:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet img,.series img{transition:none}.sheet button:hover img,.series button:hover img{transform:none}}
 </style>
 </head>
 <body>
 <header>
   <a class="mark" href="#top" id="top">jumpallintheair</a>
-  <nav aria-label="Sections"><a href="#film">film</a><a href="#photography">photography</a><a href="#contact">contact</a></nav>
+  <nav aria-label="Sections"><a href="#film">film</a><a href="#professions">professions</a><a href="#photography">photography</a><a href="#contact">contact</a></nav>
 </header>
 
 <main>
@@ -79,10 +89,19 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
   </div>
 </div>
 
+<section class="band" id="professions">
+  <div class="head">
+    <h2>professions</h2>
+    <p>People at work: a forge, a kitchen, market stalls and the desks behind them.</p>
+  </div>
+  <img class="cover" src="pro/professions-cover-franKI.jpg" alt="Professions: a cook beside a fire basket at night" width="2000" height="1333">
+  <ul class="series" id="series"></ul>
+</section>
+
 <section class="band" id="photography">
   <div class="head">
     <h2>photography</h2>
-    <p>Thirty stills from the film. Tap one to see it large, or jump to its moment in the film.</p>
+    <p>Thirty stills from the film photography v1. Tap one to see it large, or jump to its moment in the film.</p>
   </div>
   <ul class="sheet" id="sheet"></ul>
 </section>
@@ -109,13 +128,17 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
 {
 const P=[["jaita-01",6.06],["jaita-02",2.92],["jaita-03",49.18],["jaita-04",7.7],["jaita-05",9.48],["jaita-06",10.5],["jaita-07",10.94],["jaita-08",17.96],["jaita-09",19.6],["jaita-10",42.14],["jaita-11",21.94],["jaita-12",23.16],["jaita-13",23.72],["jaita-14",35.16],["jaita-15",40.22],["jaita-16",16.28],["jaita-17",35.36],["jaita-18",38.96],["jaita-19",39.32],["jaita-20",43.42],["jaita-21",44.36],["jaita-22",37.66],["jaita-23",38.66],["jaita-24",46.7],["jaita-25",36.68],["jaita-26",19.48],["jaita-27",31.72],["jaita-28",8.3],["jaita-29",27.28],["jaita-30",34.68]];
 const $=id=>document.getElementById(id);
-const v=$("v"),sheet=$("sheet"),box=$("box"),big=$("big");
+const v=$("v"),sheet=$("sheet"),series=$("series"),box=$("box"),big=$("big");
+const R=Array.from({length:12},(_,i)=>"professions-"+String(i+1).padStart(2,"0")+"-franKI");
+const S={stills:{n:P.length,src:i=>"p/"+P[i][0]+".jpg",seek:true},pro:{n:R.length,src:i=>"pro/"+R[i]+".jpg",seek:false}};
 sheet.innerHTML=P.map((p,i)=>`<li><button type="button" data-i="${i}" aria-label="Open photo ${i+1} of ${P.length}"><img src="t/${p[0]}.jpg" alt="" loading="lazy" width="640" height="360"></button></li>`).join("");
-let cur=0,last=null;
-const show=i=>{cur=(i+P.length)%P.length;big.src="p/"+P[cur][0]+".jpg";$("cnt").textContent=(cur+1)+" / "+P.length};
-const open=i=>{last=document.activeElement;show(i);box.classList.add("on");document.body.style.overflow="hidden";$("x").focus()};
+series.innerHTML=R.map((f,i)=>`<li${i===0?' class="big"':i===10?' class="tall"':''}><button type="button" data-i="${i}" aria-label="Open professions photo ${i+1} of ${R.length}"><img src="pro/${f}${i===0?'':'-t'}.jpg" alt="" loading="lazy"></button></li>`).join("");
+let cur=0,set="stills",last=null;
+const show=i=>{const s=S[set];cur=(i+s.n)%s.n;big.src=s.src(cur);$("cnt").textContent=(cur+1)+" / "+s.n;$("seek").hidden=!s.seek};
+const open=(k,i)=>{set=k;last=document.activeElement;show(i);box.classList.add("on");document.body.style.overflow="hidden";$("x").focus()};
 const close=()=>{box.classList.remove("on");document.body.style.overflow="";if(last)last.focus()};
-sheet.addEventListener("click",e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i)});
+sheet.addEventListener("click",e=>{const b=e.target.closest("button");if(b)open("stills",+b.dataset.i)});
+series.addEventListener("click",e=>{const b=e.target.closest("button");if(b)open("pro",+b.dataset.i)});
 $("x").onclick=close;$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
 box.addEventListener("click",e=>{if(e.target===box||e.target.tagName==="FIGURE")close()});
 document.addEventListener("keydown",e=>{if(!box.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
